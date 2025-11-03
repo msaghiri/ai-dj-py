@@ -4,6 +4,10 @@ import os
 import spotipy
 from spotipy.oauth2 import SpotifyOAuth
 
+import pylast
+
+import time
+
 load_dotenv()
 
 
@@ -21,18 +25,11 @@ user_id = sp.current_user()['id']
 
 #testing
 
-playlist = sp.user_playlist_create(
-    user=user_id,
-    name="IT WORKED",
-    public=False,
-    collaborative=False,
-    description="Playlist created from my Python script :)"
+#genre = input("Insert a genre: ")
+
+example_song_id = '6pf7fmrtYcA4WpqTksuh68' #save this as a reference track
+
+network = pylast.LastFMNetwork(
+    api_key=os.getenv('LAST_FM_API_KEY'),
+    api_secret=os.getenv('LAST_FM_SHARED_SECRET')
 )
-
-result = sp.search(q="Out on a limb", type="track", limit=2)
-
-track_id = result['tracks']['items'][0]['id']
-
-sp.playlist_add_items(playlist_id=playlist['id'], items=[track_id])
-
-
